@@ -8,3 +8,9 @@ body {
   background-color: black;
   color: white;
 }
+
+button {
+  padding: 20px;
+  margin: 2px;
+  border-radius: 12px;
+}

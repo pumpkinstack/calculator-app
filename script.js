@@ -56,6 +56,11 @@ let result = false;
 
 operation.forEach((button) => {
   button.addEventListener("click", () => {
+    if (symbol === "+" || symbol === "-" || symbol === "*" || symbol === "/") {
+      num2 = +display.textContent;
+      display.textContent = +operate(num1, symbol, num2).toFixed(2);
+      result = true;
+    }
     num1 = +display.textContent;
     display.textContent = "";
     symbol = button.textContent;
@@ -64,8 +69,15 @@ operation.forEach((button) => {
 
 run.addEventListener("click", () => {
   num2 = +display.textContent;
-  display.textContent = operate(num1, symbol, num2);
+  if (symbol === "") {
+    return alert("Select an operator");
+  } else if (num2 === 0 && symbol === "/") {
+    return (display.textContent = "ERROR");
+  }
+  display.textContent = +operate(num1, symbol, num2).toFixed(2);
   result = true;
+  num1 = +display.textContent;
+  symbol = "";
 });
 
 clear.addEventListener("click", () => {
